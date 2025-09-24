@@ -1,0 +1,236 @@
+.container {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    grid-template-columns: 200px auto;
+    grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f5f5f7;
+}
+
+.header {
+    grid-area: header;
+    background-color: #f5f5f7;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 20px;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #f5f5f7;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    gap: 20px;
+}
+
+.main-content {
+    grid-area: main;
+    display: grid;
+    background-color: #ffffff;
+    border-radius: 25px;
+    gap: 25px;
+    padding: 25px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "summary"
+        "education"
+        "experience"
+        "skills"
+        "projects";
+}
+
+.footer {
+    grid-area: footer;
+    text-align: center;
+    background-color: #f5f5f7;
+}
+
+.button {
+    background-color: #0071e3;
+    color: #ffffff;
+    font: 16px;
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 980px;
+}
+
+.button:hover {
+    background-color: #005bb5;
+    border-radius: 980px;
+}
+
+.sidebar-buttons {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.footer-buttons {
+    margin: 25px auto 0;
+}
+
+#summary {
+    padding: 25px;
+    border-radius: 25px;
+    background-color: #f5f5f7;
+    grid-area: summary;
+}
+
+#education {
+    padding: 25px;
+    border-radius: 25px;
+    background-color: #f5f5f7;
+    grid-area: education;
+}
+
+#experience {
+    padding: 25px;
+    border-radius: 25px;
+    background-color: #f5f5f7;
+    grid-area: experience;
+}
+
+#skills {
+    padding: 25px;
+    border-radius: 25px;
+    background-color: #f5f5f7;
+    grid-area: skills;
+}
+
+.skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.skills-row > div {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-row > div:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+#projects {
+    padding: 25px;
+    border-radius: 25px;
+    background-color: #f5f5f7;
+    grid-area: projects;
+}
+
+.project-card {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.project-photo {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.project-photo:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+.project-gallery {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 180px auto;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "summary summary"
+            "education education"
+            "experience experience"
+            "skills projects";
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .skills-row {
+        flex-direction: column;
+    }
+
+    .project-thumb {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header h2 {
+        font-size: 16px;
+    }
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 10px;
+    }
+}
